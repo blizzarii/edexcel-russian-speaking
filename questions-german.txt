@@ -1,0 +1,79 @@
+# Format: theme | question   (one per line, lines starting with # are ignored)
+
+Theme 1: Family and friends | Beschreib deine Familie.
+Theme 1: Family and friends | Was hast du neulich mit deiner Familie gemacht?
+Theme 1: Family and friends | Was wirst du nächstes Wochenende mit deinen Freunden machen?
+Theme 1: Family and friends | Verstehst du dich gut mit deiner Familie?
+Theme 1: Family and friends | Möchtest du in Zukunft heiraten?
+Theme 1: Family and friends | Möchtest du in Zukunft Kinder haben?
+Theme 1: Family and friends | Gibt es oft Konflikte in deiner Familie?
+Theme 1: Family and friends | Beschreib einen neuerlichen Konflikt in deinem Leben.
+Theme 1: Family and friends | Beschreib deinen besten Freund.
+Theme 1: Family and friends | Wer ist dein Vorbild?
+Theme 1: Family and friends | Wie ist ein guter Mensch?
+Theme 1: Family and friends | Sollten Kinder zu Hause im Haushalt helfen?
+Theme 1: Family and friends | Hilfst du genug zu Hause?
+Theme 1: Family and friends | Mit wem sprichst du, wenn du ein Problem hast?
+Theme 1: Family and friends | Was machst du, um die Gesellschaft zu unterstützen?
+Theme 1: Family and friends | Wie ist deine geistige Gesundheit?
+Theme 1: Family and friends | Was findest du schwierig, in Bezug auf Stress?
+Theme 1: Family and friends | Was sollte man machen, wenn man traurig/gestresst ist?
+
+Theme 2: Lifestyle and wellbeing | Isst du gesund?
+Theme 2: Lifestyle and wellbeing | Was hast du gestern gegessen und getrunken?
+Theme 2: Lifestyle and wellbeing | Bist du sportlich? Wie oft treibst du Sport?
+Theme 2: Lifestyle and wellbeing | Was ist dein Lieblingssport?
+Theme 2: Lifestyle and wellbeing | Was wirst du in der Zukunft machen, um fit zu bleiben?
+
+Theme 3: My neighbourhood | Wo wohnst du?
+Theme 3: My neighbourhood | Was gibt es in deiner Stadt zu tun?
+Theme 3: My neighbourhood | Was hast du letzte Woche in deiner Stadt gemacht?
+Theme 3: My neighbourhood | Was möchtest du nächste Woche in deiner Stadt machen?
+Theme 3: My neighbourhood | Wie könnte deine Stadt besser sein?
+Theme 3: My neighbourhood | Wie wäre dein Traumhaus?
+Theme 3: My neighbourhood | Bekommst du Taschengeld?
+Theme 3: My neighbourhood | Gehst du gern einkaufen?
+Theme 3: My neighbourhood | Was hast du zuletzt gekauft?
+Theme 3: My neighbourhood | Worauf sparst du?
+Theme 3: My neighbourhood | Wie umweltfreundlich ist deine Stadt?
+Theme 3: My neighbourhood | Was hast du neulich gemacht, um die Umwelt zu schützen?
+Theme 3: My neighbourhood | Was kannst du (noch) machen in Zukunft, um die Umwelt mehr zu schützen?
+Theme 3: My neighbourhood | Kannst du den Klimawandel erklären? Welche Konsequenzen gibt es?
+
+Theme 4: Media and technology | Was ist deine Lieblingsmusik?
+Theme 4: Media and technology | Was hast du neulich gesehen?
+Theme 4: Media and technology | Welche Technologien benutzt du?
+Theme 4: Media and technology | Was machst du online?
+Theme 4: Media and technology | Was sind die Vorteile und Nachteile von sozialen Medien?
+Theme 4: Media and technology | Wie oft spielst du Videospiele? Spielst du zu oft Computer deiner Meinung nach?
+Theme 4: Media and technology | Gibt es Probleme mit Computerspielen?
+
+Theme 5: Studying and my future | Was studierst du in der Schule?
+Theme 5: Studying and my future | Wie findest du deine Schuluniform? Warum?
+Theme 5: Studying and my future | Was hast du letztes Jahr in der Schule gemacht?
+Theme 5: Studying and my future | Was machst du heute nach der Schule?
+Theme 5: Studying and my future | Was für Schulclubs/AGs gibt es an deiner Schule?
+Theme 5: Studying and my future | Wie findest du studieren in der Schulbibliothek?
+Theme 5: Studying and my future | Wie würdest du deine Schule verändern, wenn du Direktor/in wärst?
+Theme 5: Studying and my future | Wie sind die Schulregeln?
+Theme 5: Studying and my future | Welche Probleme gibt es in deiner Schule?
+Theme 5: Studying and my future | Hast du Pläne für den Sommer nach den Prüfungen?
+Theme 5: Studying and my future | Möchtest du zur Uni gehen?
+Theme 5: Studying and my future | Was für einen Job haben deine Eltern? Möchtest du auch diesen Job machen?
+Theme 5: Studying and my future | Was ist dein Traumjob und warum?
+Theme 5: Studying and my future | Wo siehst du dich in 10 Jahren?
+Theme 5: Studying and my future | Wie war dein Arbeitspraktikum? Was hast du gemacht?
+
+Theme 6: Travel and tourism | Fährst du lieber mit dem Zug oder Flugzeug?
+Theme 6: Travel and tourism | Bleibst du lieber auf einem Campingplatz oder im Hotel?
+Theme 6: Travel and tourism | Beschreib eine Alptraumreise.
+Theme 6: Travel and tourism | Was für ein Urlaubstyp bist du?
+Theme 6: Travel and tourism | Möchtest du Deutschland besuchen?
+Theme 6: Travel and tourism | Beschreib deinen letzten Schulausflug.
+Theme 6: Travel and tourism | Warst du schon mal in Deutschland?
+Theme 6: Travel and tourism | Was hast du in Deutschland gemacht?
+Theme 6: Travel and tourism | Wie hast du Deutschland gefunden?
+Theme 6: Travel and tourism | Wie ist Weihnachten in Deutschland?
+Theme 6: Travel and tourism | Wo ist Weihnachten besser: England oder Deutschland?
+Theme 6: Travel and tourism | Möchtest du Karneval in Deutschland feiern?
+Theme 6: Travel and tourism | Was ist das Oktoberfest?
