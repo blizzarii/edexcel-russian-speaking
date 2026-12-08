@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>russian speaking practice</title>
+<title>Speaking practice</title>
 <style>
 :root{--bg:#f3f5f9;--fg:#1b2230;--muted:#5d677a;--line:#d5dbe6;--card:#fff;--accent:#2b4fd8;--on-accent:#fff;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#12161d;--fg:#e8ecf4;--muted:#9aa5b8;--line:#2b3342;--card:#1a202a;--accent:#7f9bff;--on-accent:#10162b}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
 main{max-width:34rem;margin:0 auto;padding:2rem 1.25rem 3rem}
-h1{font-size:1.6rem;margin:0 0 .25rem}
+h1{font-size:1.6rem;margin:0 0 .25rem;text-transform:lowercase}
 p{margin:.5rem 0}
 .muted{color:var(--muted)}
 .q{font-size:clamp(1.5rem,5.5vw,2.1rem);line-height:1.3;font-weight:600;margin:1.5rem 0}
@@ -22,14 +22,36 @@ button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .rates button{display:block;margin:0;text-align:center}
 .primary{padding:.85rem 1.4rem;background:var(--accent);color:var(--on-accent);border:0;border-radius:10px;font-weight:600}
 .link{background:none;border:0;color:var(--muted);text-decoration:underline;padding:.8rem .6rem}
+.flag{position:fixed;top:0;left:0;z-index:-1;margin:0;font:700 20px/1 monospace;opacity:.4;pointer-events:none;animation:drift 40s ease-in-out infinite alternate}
+.flag .w{color:var(--f1,#fff);text-shadow:0 0 2px #8a94a6}
+.flag .b{color:var(--f2,#0039a6)}
+.flag .r{color:var(--f3,#d52b1e)}
+@keyframes drift{
+  0%{transform:translate(5vw,10vh) rotate(-6deg)}
+  33%{transform:translate(60vw,25vh) rotate(5deg)}
+  66%{transform:translate(30vw,70vh) rotate(-4deg)}
+  100%{transform:translate(65vw,55vh) rotate(6deg)}
+}
+@media (prefers-reduced-motion:reduce){.flag{animation:none;transform:translate(60vw,20vh)}}
 </style>
 </head>
 <body>
+<pre class="flag" aria-hidden="true"><span class="w">###############
+###############
+</span><span class="b">###############
+###############
+</span><span class="r">###############
+###############</span></pre>
 <main id="app"><p class="muted">Loading questions...</p></main>
 <script>
 const app = document.getElementById("app");
 const $ = id => document.getElementById(id);
 let bank = {}, queue = [], retry = [], round = 1, i = 0, tick = null, t0 = 0, theme = "";
+const LANGS = [
+  {name: "Russian", code: "ru", file: "questions.txt", flag: ["#fff", "#0039a6", "#d52b1e"]},
+  {name: "German", code: "de", file: "questions-german.txt", flag: ["#000", "#dd0000", "#ffce00"]}
+];
+let cur = LANGS[0];
 
 const esc = s => s.replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const shuffle = a => { for (let k = a.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [a[k], a[j]] = [a[j], a[k]]; } return a; };
@@ -48,10 +70,12 @@ function themes() {
   clearInterval(tick);
   const names = Object.keys(bank);
   const total = names.reduce((n, k) => n + bank[k].length, 0);
-  app.innerHTML = `<h1>russian speaking practice</h1>
+  app.innerHTML = `<h1>${esc(cur.name)} speaking practice</h1>
     <p class="muted">Pick a theme. Answer out loud, then rate yourself.</p>` +
     names.map((n, k) => `<button class="row" data-k="${k}"><span>${esc(n)}</span><span class="muted">${bank[n].length}</span></button>`).join("") +
-    `<button class="row" data-k="all"><span>All themes</span><span class="muted">${total}</span></button>`;
+    `<button class="row" data-k="all"><span>All themes</span><span class="muted">${total}</span></button>` +
+    `<button class="link" id="lang">Change language</button>`;
+  $("lang").onclick = home;
   app.querySelectorAll(".row").forEach(b => b.onclick = () => {
     const k = b.dataset.k;
     theme = k === "all" ? "All themes" : names[k];
@@ -68,7 +92,7 @@ function run(list) {
 }
 
 const head = () => `<p class="muted">${esc(theme)}. Round ${round}, question ${i + 1} of ${queue.length}</p>
-  <p class="q" lang="ru">${esc(queue[i])}</p>`;
+  <p class="q" lang="${cur.code}">${esc(queue[i])}</p>`;
 
 function ask() {
   clearInterval(tick);
@@ -118,14 +142,32 @@ function finish() {
   $("quit").onclick = themes;
 }
 
-fetch("questions.txt")
-  .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
-  .then(text => { parse(text); Object.keys(bank).length ? themes() : Promise.reject(); })
-  .catch(() => {
-    app.innerHTML = `<h1>Could not load questions</h1>
-      <p>Check that questions.txt is in the same folder as index.html, and that each line looks like: theme | question.</p>
-      <p class="muted">If you opened this file straight from your computer, browsers block it. Use the GitHub Pages link instead.</p>`;
-  });
+function home() {
+  clearInterval(tick);
+  app.innerHTML = `<h1>Speaking practice</h1><p class="muted">Choose a language.</p>` +
+    LANGS.map((l, k) => `<button class="row" data-k="${k}"><span>${l.name}</span></button>`).join("");
+  app.querySelectorAll(".row").forEach(b => b.onclick = () => load(LANGS[b.dataset.k]));
+}
+
+function load(l) {
+  cur = l;
+  bank = {};
+  const f = document.querySelector(".flag").style;
+  l.flag.forEach((c, k) => f.setProperty("--f" + (k + 1), c));
+  app.innerHTML = `<p class="muted">Loading questions...</p>`;
+  fetch(l.file)
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+    .then(text => { parse(text); if (!Object.keys(bank).length) throw new Error("empty"); themes(); })
+    .catch(() => {
+      app.innerHTML = `<h1>Could not load questions</h1>
+        <p>Check that ${esc(l.file)} is in the same folder as index.html, and that each line looks like: theme | question.</p>
+        <p class="muted">If you opened this file straight from your computer, browsers block it. Use the GitHub Pages link instead.</p>
+        <button class="link" id="back">Back to languages</button>`;
+      $("back").onclick = home;
+    });
+}
+
+home();
 </script>
 </body>
 </html>
